@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antropometría ISAK | Ramiro Bueno</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        teal: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Notificación Toast Flotante -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-100">
+            <div class="flex items-center gap-3 text-amber-600 mb-3">
+                <div class="p-2 bg-amber-50 rounded-xl">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <h3 id="modal-title" class="text-lg font-bold text-slate-900">Confirmar acción</h3>
+            </div>
+            <p id="modal-message" class="text-slate-600 text-sm mb-6 leading-relaxed"></p>
+            <div class="flex justify-end gap-3">
+                <button id="modal-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors">
+                    Volver
+                </button>
+                <button id="modal-confirm-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition-colors shadow-sm">
+                    Sí, confirmar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Principal -->
+    <header class="bg-gradient-to-br from-teal-900 via-teal-800 to-emerald-900 text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-8 sm:py-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-teal-50 text-xs font-medium backdrop-blur-sm">
+                            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                            <span>Certificación ISAK Nivel 1</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/30 text-emerald-100 text-xs font-semibold backdrop-blur-sm">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                            <span>Presencial — Lugano, CABA</span>
+                        </span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Antropometría ISAK | Ramiro Bueno</h1>
+                    <p class="text-teal-100 text-sm sm:text-base mt-1.5 font-normal">
+                        Estudiante avanzado de Nutrición (UBA) · Certificación ISAK Nivel 1
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 self-start sm:self-center bg-white/10 px-3.5 py-2 rounded-xl border border-white/15 text-xs">
+                    <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span id="sync-text" class="text-teal-50 font-medium">Agenda activa</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 -mt-5 pb-16">
+        
+        <!-- Tarjeta Informativa del Servicio -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                <div class="md:col-span-7 space-y-2.5">
+                    <h2 class="text-sm font-bold uppercase tracking-wider text-teal-700 flex items-center gap-2">
+                        <i data-lucide="activity" class="w-4 h-4"></i>
+                        Evaluación Antropométrica ISAK
+                    </h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Medición de pliegues cutáneos, perímetros y diámetros óseos bajo protocolo internacional <strong>ISAK 1</strong>, cálculo de masa muscular y masa adiposa, e <strong>informe completo</strong>.
+                    </p>
+                    <div class="inline-flex items-start gap-2 text-xs text-teal-900 bg-teal-50/90 border border-teal-200/80 px-3 py-2 rounded-xl">
+                        <i data-lucide="info" class="w-4 h-4 text-teal-700 shrink-0 mt-0.5"></i>
+                        <span><strong>Modalidad: Presencial — Lugano, CABA.</strong> La dirección exacta se envía una vez confirmado el turno.</span>
+                    </div>
+                </div>
+                <div class="md:col-span-5 bg-slate-50 rounded-xl p-4 border border-slate-100 flex flex-col justify-center space-y-2.5 text-sm">
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500 flex items-center gap-1.5"><i data-lucide="clock" class="w-4 h-4 text-teal-700"></i> Duración:</span>
+                        <span class="font-semibold text-slate-800">1 hora</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-slate-500 flex items-center gap-1.5"><i data-lucide="banknote" class="w-4 h-4 text-teal-700"></i> Valor de la sesión:</span>
+                        <span class="font-bold text-teal-700 text-base bg-teal-50 px-2.5 py-0.5 rounded-lg border border-teal-200">$25.000</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 text-right -mt-1.5">Abonás al asistir o por transferencia</p>
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70">
+                        <span class="text-slate-500 flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 text-teal-700"></i> Ubicación:</span>
+                        <span class="font-bold text-teal-800 bg-teal-50 px-2.5 py-0.5 rounded-md text-xs border border-teal-200">Presencial — Lugano, CABA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navegación por Pestañas -->
+        <nav class="flex p-1.5 bg-slate-200/70 rounded-2xl mb-6 gap-1 overflow-x-auto" role="tablist">
+            <button onclick="switchTab('reservar')" id="tab-btn-reservar" class="tab-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-white text-teal-800 shadow-sm whitespace-nowrap">
+                <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                <span>Agendar Turno</span>
+            </button>
+            <button onclick="switchTab('consultar')" id="tab-btn-consultar" class="tab-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2 whitespace-nowrap">
+                <i data-lucide="search" class="w-4 h-4"></i>
+                <span>Consultar / Cancelar Turno</span>
+            </button>
+            <button onclick="switchTab('admin')" id="tab-btn-admin" class="tab-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2 whitespace-nowrap">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                <span>Panel Profesional</span>
+            </button>
+        </nav>
+
+        <!-- ========================================================= -->
+        <!-- PESTAÑA 1: AGENDAR TURNO                                  -->
+        <!-- ========================================================= -->
+        <section id="view-reservar" class="space-y-6">
+            
+            <!-- Flujo de Reserva -->
+            <div id="booking-flow" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Columna Izquierda: Fecha y Hora -->
+                <div class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 space-y-6">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-teal-700 text-white text-xs flex items-center justify-center font-bold">1</span>
+                                Seleccioná un día (Lunes a Viernes)
+                            </h3>
+                            <span id="calendar-range-label" class="text-[11px] font-medium text-slate-500 text-right">Hasta Enero inclusive · Mín. 2 días antes</span>
+                        </div>
+                        
+                        <div id="days-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-h-72 overflow-y-auto pr-1">
+                            <!-- Generado por JS -->
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-teal-700 text-white text-xs flex items-center justify-center font-bold">2</span>
+                                Elegí el horario
+                            </h3>
+                            <span id="selected-date-label" class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-lg">
+                                Elegí una fecha
+                            </span>
+                        </div>
+
+                        <div id="slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            <!-- Generado por JS -->
+                        </div>
+                        <p class="text-xs text-slate-400 mt-3 flex items-center gap-1.5">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            Los turnos confirmados quedan bloqueados automáticamente en el calendario.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Datos del Paciente -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-4">
+                        <span class="w-6 h-6 rounded-full bg-teal-700 text-white text-xs flex items-center justify-center font-bold">3</span>
+                        Tus datos de contacto
+                    </h3>
+
+                    <form id="booking-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre y Apellido *</label>
+                            <input type="text" id="patient-name" required placeholder="Ej. Martín Gómez"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Correo electrónico *</label>
+                            <input type="email" id="patient-email" required placeholder="tuemail@ejemplo.com"
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 transition-all">
+                            <p class="text-[11px] text-slate-500 mt-1">Aquí recibirás la confirmación y la dirección exacta en Lugano, CABA.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Teléfono / WhatsApp con código de área *</label>
+                            <div class="flex rounded-xl border border-slate-200 overflow-hidden focus-within:ring-2 focus-within:ring-teal-600/20 focus-within:border-teal-600 transition-all">
+                                <input type="text" id="patient-phone-prefix" value="+54 9" required
+                                    class="w-20 px-3 py-2.5 bg-slate-50 border-r border-slate-200 text-sm font-semibold text-slate-700 text-center focus:outline-none">
+                                <input type="tel" id="patient-phone" required placeholder="11 2345-6789"
+                                    class="flex-1 px-3.5 py-2.5 text-sm focus:outline-none">
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">Para enviarte la confirmación y el recordatorio 24 hs antes.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Comentario opcional breve</label>
+                            <textarea id="patient-notes" rows="2" placeholder="Ej. ¿Es tu primera evaluación?"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600 transition-all"></textarea>
+                        </div>
+
+                        <!-- Resumen de selección -->
+                        <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-100 text-xs text-teal-900 space-y-1">
+                            <div class="flex items-center justify-between">
+                                <span class="font-semibold">Presencial — Lugano, CABA</span>
+                                <span class="font-bold text-teal-800 bg-white px-2 py-0.5 rounded border border-teal-200">Valor: $25.000</span>
+                            </div>
+                            <div id="summary-text" class="text-teal-700 pt-0.5">Seleccioná un día y un horario a la izquierda.</div>
+                            <div class="text-[11px] text-teal-800/80 pt-1">La dirección exacta se envía una vez confirmado el turno.</div>
+                        </div>
+
+                        <button type="submit" id="submit-booking-btn" disabled
+                            class="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <span>Confirmar Reserva de Turno</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Comprobante de Confirmación Exitosa -->
+            <div id="booking-success" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-2xl mx-auto text-center space-y-6">
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle" class="w-9 h-9"></i>
+                </div>
+                
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">¡Tu turno fue confirmado!</h2>
+                    <p class="text-slate-600 text-sm mt-1">El horario ya quedó bloqueado en la agenda y te enviamos los datos por correo electrónico.</p>
+                </div>
+
+                <!-- Dirección Exacta Revelada tras Confirmar -->
+                <div class="bg-emerald-50 border-2 border-emerald-500/40 rounded-2xl p-4 max-w-md mx-auto text-left flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">Dirección del Consultorio</span>
+                        <span class="text-base sm:text-lg font-extrabold text-slate-900">📍 Zelarrayan 5910, Lugano, CABA</span>
+                    </div>
+                </div>
+
+                <!-- Código de Reserva -->
+                <div class="bg-slate-50 border-2 border-dashed border-teal-600/40 rounded-2xl p-5 max-w-md mx-auto">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tu Código de Reserva</span>
+                    <div class="flex items-center justify-center gap-3 mt-1.5">
+                        <span id="success-code" class="text-2xl sm:text-3xl font-extrabold tracking-widest text-teal-800">ISAK-0000</span>
+                        <button onclick="copyBookingCode()" class="p-2 rounded-xl bg-white border border-slate-200 hover:bg-teal-50 text-slate-600 hover:text-teal-700 transition-colors" title="Copiar código">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2">
+                        Guardá este código para consultar o cancelar tu turno hasta <strong>24 horas antes</strong>.
+                    </p>
+                </div>
+
+                <!-- Detalles del turno -->
+                <div id="success-details" class="bg-slate-50 rounded-xl p-4 text-left text-sm space-y-2 max-w-md mx-auto border border-slate-100">
+                </div>
+
+                <!-- Checklist de Preparación Previa -->
+                <div class="bg-amber-50/90 border border-amber-200 rounded-xl p-4 text-left text-xs text-amber-950 max-w-md mx-auto space-y-2">
+                    <div class="flex items-center gap-2 font-bold text-amber-900">
+                        <i data-lucide="clipboard-check" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                        <span>Preparación sugerida para la evaluación:</span>
+                    </div>
+                    <ul class="space-y-1.5 pl-6 list-disc text-amber-900/90 leading-relaxed">
+                        <li>Asistir con <strong>ropa cómoda</strong> (top y short ajustado o ropa deportiva).</li>
+                        <li><strong>Evitar ejercicio intenso 12 hs antes</strong> de la medición.</li>
+                        <li><strong>Evitar cremas o lociones</strong> en la piel el día de la evaluación.</li>
+                    </ul>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2 max-w-lg mx-auto">
+                    <a id="success-gcal-btn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                        <span>Agendar en Google Calendar</span>
+                    </a>
+                    <a id="success-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Contactar por WhatsApp</span>
+                    </a>
+                </div>
+
+                <div class="pt-2">
+                    <button onclick="resetBookingView()" class="text-xs font-medium text-teal-700 hover:underline">
+                        ← Volver al calendario
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PESTAÑA 2: CONSULTAR / CANCELAR TURNO                     -->
+        <!-- ========================================================= -->
+        <section id="view-consultar" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-6 max-w-xl mx-auto">
+                <h2 class="text-lg font-bold text-slate-900 mb-1">Consultar o Cancelar Turno</h2>
+                <p class="text-sm text-slate-500 mb-5">
+                    Ingresá tu <strong>Código de Reserva</strong> (ej. ISAK-4821) o tu <strong>correo electrónico</strong>. Podés cancelar online hasta 24 horas antes del turno.
+                </p>
+
+                <form id="search-booking-form" class="flex flex-col sm:flex-row gap-2.5">
+                    <input type="text" id="search-query" required placeholder="Ej. ISAK-4821 o tuemail@gmail.com"
+                        class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600/20 focus:border-teal-600">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                        <span>Buscar</span>
+                    </button>
+                </form>
+
+                <div id="search-results" class="mt-6 space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- PESTAÑA 3: PANEL PROFESIONAL (PIN: 2026)                  -->
+        <!-- ========================================================= -->
+        <section id="view-admin" class="hidden space-y-6">
+            
+            <!-- Login PIN -->
+            <div id="admin-login-box" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 max-w-md mx-auto text-center space-y-4">
+                <div class="w-12 h-12 bg-teal-50 text-teal-700 rounded-2xl flex items-center justify-center mx-auto">
+                    <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Panel Profesional</h2>
+                    <p class="text-xs text-slate-500 mt-1">Ingresá tu PIN de acceso para gestionar turnos y automatizaciones.</p>
+                </div>
+                <form id="admin-login-form" class="space-y-3">
+                    <input type="password" id="admin-pin-input" maxlength="8" required placeholder="••••"
+                        class="w-40 mx-auto text-center tracking-widest text-lg font-bold px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-600">
+                    <div>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-sm transition-colors">
+                            Ingresar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Dashboard Autenticado -->
+            <div id="admin-dashboard" class="hidden space-y-6">
+                
+                <!-- Encabezado y Sub-pestañas del Panel Profesional -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900">Gestión de Turnos · Ramiro Bueno</h2>
+                            <p class="text-xs text-slate-500">Consultorio: Zelarrayan 5910, Lugano, CABA · Mails automáticos y nube activos ($0/mes).</p>
+                        </div>
+                        <button onclick="logoutAdmin()" class="self-start sm:self-center px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 flex items-center gap-1.5">
+                            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                            <span>Cerrar sesión</span>
+                        </button>
+                    </div>
+
+                    <!-- Sub-navegación interna -->
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
+                        <button onclick="switchAdminSubtab('agenda')" id="subtab-btn-agenda" class="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white transition-colors flex items-center gap-1.5">
+                            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i>
+                            <span>Agenda de Turnos</span>
+                        </button>
+                        <button onclick="switchAdminSubtab('automatizacion')" id="subtab-btn-automatizacion" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors flex items-center gap-1.5">
+                            <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                            <span>WhatsApp + Mails Automáticos</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-PESTAÑA A: AGENDA DE TURNOS Y BLOQUEOS -->
+                <div id="admin-subtab-agenda" class="space-y-6">
+                    <!-- Lista de turnos con buscador -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <h3 class="text-base font-bold text-slate-900">Agenda de Turnos</h3>
+                                <span id="admin-count-badge" class="text-xs font-semibold bg-teal-50 text-teal-800 px-3 py-1 rounded-full">0 activos</span>
+                            </div>
+                            <div class="relative w-full sm:w-64">
+                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="admin-search-filter" oninput="renderAdminAppointments()" placeholder="Filtrar por nombre, código o fecha..."
+                                    class="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-600">
+                            </div>
+                        </div>
+                        <div id="admin-appointments-list" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Bloqueo Manual -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4 max-w-xl">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="ban" class="w-5 h-5 text-amber-600"></i>
+                            Bloquear Horario o Día Completo
+                        </h3>
+                        <form id="manual-block-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha</label>
+                                <input type="date" id="block-date" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Horario</label>
+                                <select id="block-hour" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm bg-white">
+                                    <option value="ALL">Todo el día (10:00 a 17:00)</option>
+                                    <option value="10:00">10:00 hs</option>
+                                    <option value="11:00">11:00 hs</option>
+                                    <option value="12:00">12:00 hs</option>
+                                    <option value="13:00">13:00 hs</option>
+                                    <option value="14:00">14:00 hs</option>
+                                    <option value="15:00">15:00 hs</option>
+                                    <option value="16:00">16:00 hs</option>
+                                    <option value="17:00">17:00 hs</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Motivo interno (opcional)</label>
+                                <input type="text" id="block-reason" placeholder="Ej. Cursada UBA / No disponible" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs transition-colors">
+                                    Bloquear en Calendario
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- SUB-PESTAÑA B: WHATSAPP + MAILS AUTOMÁTICOS -->
+                <div id="admin-subtab-automatizacion" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        
+                        <!-- Formulario de Webhook y Firebase -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                                    <i data-lucide="webhook" class="w-5 h-5 text-teal-700"></i>
+                                    Conexión Automática Activa ($0/mes)
+                                </h3>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                    Tus URLs de <strong>Google Apps Script</strong> y <strong>Firebase</strong> ya están configuradas por defecto. Al reservar o cancelar, se envía automáticamente el mail con la dirección <strong>Zelarrayan 5910, Lugano, CABA</strong>, el aviso a <strong>buenoramiro57@gmail.com</strong> y el recordatorio por mail 24 hs antes.
+                                </p>
+                            </div>
+
+                            <form id="automation-settings-form" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">URL del Webhook (Google Apps Script)</label>
+                                    <input type="url" id="webhook-url-input" placeholder="https://script.google.com/macros/s/.../exec"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-teal-600">
+                                </div>
+
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-semibold text-xs transition-colors">
+                                        Guardar URL Webhook
+                                    </button>
+                                    <button type="button" onclick="testWebhookConnection()" class="py-2.5 px-4 rounded-xl bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 text-emerald-800 font-semibold text-xs transition-colors flex items-center gap-1.5">
+                                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                        <span>Probar Webhook</span>
+                                    </button>
+                                </div>
+
+                                <div class="pt-4 border-t border-slate-100 space-y-2">
+                                    <label class="block text-xs font-semibold text-slate-700">Sincronización Multi-dispositivo (Firebase Realtime DB URL)</label>
+                                    <p class="text-[11px] text-slate-500">
+                                        Conectada a tu base gratuita de Firebase (<span class="font-mono">turnos-ramiro-default-rtdb.firebaseio.com</span>) para bloquear horarios en tiempo real en todos los dispositivos.
+                                    </p>
+                                    <input type="url" id="firebase-url-input" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:border-teal-600">
+                                    <div class="flex flex-wrap gap-2 pt-1">
+                                        <button type="button" onclick="saveFirebaseUrl()" class="py-2 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs transition-colors">
+                                            Guardar Nube
+                                        </button>
+                                        <button type="button" onclick="copyConfigSnippet()" class="py-2 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors flex items-center gap-1.5">
+                                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                            <span>Copiar Config JSON</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Código listo para copiar en Google Apps Script (Código.gs) -->
+                        <div class="bg-slate-900 text-slate-100 rounded-2xl shadow-sm p-5 sm:p-6 space-y-3 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Código.gs · Google Apps Script</span>
+                                    <button onclick="copyAppsScriptCode()" class="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white flex items-center gap-1.5 transition-colors">
+                                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                        <span>Copiar Código.gs</span>
+                                    </button>
+                                </div>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Respaldo del código instalado en tu cuenta de Google Apps Script (Mails automáticos + Google Sheets + Recordatorios 24 hs).
+                                </p>
+                            </div>
+
+                            <pre id="apps-script-snippet" class="bg-slate-950/90 border border-slate-800 rounded-xl p-3.5 text-[11px] font-mono text-emerald-300 overflow-x-auto max-h-80 leading-relaxed">const MI_EMAIL = "buenoramiro57@gmail.com";
+const DIRECCION_CONSULTORIO = "Zelarrayan 5910, Lugano, CABA";
+const VALOR_SESION = "$25.000";
+const WHATSAPP_API_URL = "TU_URL_API_WHATSAPP";
+const WHATSAPP_TOKEN = "TU_TOKEN_API_WHATSAPP";
+
+function obtenerHojaTurnos() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName("Turnos");
+  if (!sheet) {
+    sheet = ss.insertSheet("Turnos");
+    sheet.appendRow(["Código", "Paciente", "Teléfono", "Email", "Fecha", "Hora", "Valor", "FechaISO", "Estado", "Recordatorio"]);
+  }
+  return sheet;
+}
+
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+  const sheet = obtenerHojaTurnos();
+
+  if (data.event === "booking_created" || data.event === "test_webhook") {
+    sheet.appendRow([
+      data.code, data.name, data.phone, data.email,
+      data.date, data.time, VALOR_SESION, data.dateTimeISO, "CONFIRMADO", "PENDIENTE"
+    ]);
+
+    const msgWA = `¡Hola ${data.name}! Soy Ramiro Bueno. Tu turno para Evaluación Antropométrica ISAK quedó confirmado:\n\n📅 Fecha: ${data.date}\n⏰ Hora: ${data.time} hs\n📍 Dirección: ${DIRECCION_CONSULTORIO}\n🔑 Código: ${data.code}\n💵 Valor de la sesión: ${VALOR_SESION}\n\nRecordá asistir con ropa cómoda (top/short ajustado) y evitar cremas o ejercicio intenso 12 hs antes. ¡Nos vemos!`;
+    enviarWhatsApp(data.phone, msgWA);
+
+    if (data.email) {
+      const htmlCliente = `
+        <div style="font-family: Arial, sans-serif; color: #1e293b; max-width: 560px; margin: auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;">
+          <div style="background-color: #0f766e; color: #ffffff; padding: 20px;">
+            <h2 style="margin: 0; font-size: 20px;">Turno Confirmado · Antropometría ISAK</h2>
+            <p style="margin: 4px 0 0; font-size: 13px; color: #ccfbf1;">Ramiro Bueno · Certificación ISAK Nivel 1</p>
+          </div>
+          <div style="padding: 20px; font-size: 14px; line-height: 1.6;">
+            <p>¡Hola <strong>${data.name}</strong>!</p>
+            <p>Tu turno quedó reservado correctamente con los siguientes datos:</p>
+            <div style="background-color: #f0fdfa; border: 1px solid #99f6e4; border-radius: 8px; padding: 14px; margin: 16px 0;">
+              <p style="margin: 4px 0;"><strong>📍 Dirección:</strong> ${DIRECCION_CONSULTORIO}</p>
+              <p style="margin: 4px 0;"><strong>📅 Fecha:</strong> ${data.date}</p>
+              <p style="margin: 4px 0;"><strong>⏰ Horario:</strong> ${data.time} hs</p>
+              <p style="margin: 4px 0;"><strong>🔑 Código de reserva:</strong> ${data.code}</p>
+              <p style="margin: 4px 0;"><strong>💵 Valor de la sesión:</strong> ${VALOR_SESION} (abonás al asistir o por transferencia)</p>
+            </div>
+            <p style="font-weight: bold; margin-bottom: 6px;">Preparación sugerida:</p>
+            <ul style="margin-top: 0; padding-left: 20px;">
+              <li>Asistir con ropa cómoda (top y short ajustado o ropa deportiva).</li>
+              <li>Evitar ejercicio intenso 12 hs antes.</li>
+              <li>Evitar cremas o lociones en la piel el día de la evaluación.</li>
+            </ul>
+            <p style="font-size: 12px; color: #64748b; margin-top: 16px;">Podés consultar o cancelar hasta 24 hs antes desde la web con tu código.</p>
+          </div>
+        </div>
+      `;
+      MailApp.sendEmail({
+        to: data.email,
+        subject: `Turno Confirmado - Antropometría ISAK | Ramiro Bueno (${data.code})`,
+        htmlBody: htmlCliente
+      });
+    }
+
+    MailApp.sendEmail(
+      MI_EMAIL,
+      `Nuevo Turno ISAK: ${data.name} (${data.date} ${data.time} hs)`,
+      `Se registró una nueva reserva:\n\nCódigo: ${data.code}\nPaciente: ${data.name}\nTeléfono: +${data.phone}\nEmail: ${data.email}\nFecha: ${data.date} a las ${data.time} hs\nDirección: ${DIRECCION_CONSULTORIO}\nValor de la sesión: ${VALOR_SESION}\nComentarios: ${data.notes || "Sin comentarios"}`
+    );
+  }
+
+  if (data.event === "booking_cancelled") {
+    const rows = sheet.getDataRange().getValues();
+    for (let i = 1; i < rows.length; i++) {
+      if (rows[i][0] === data.code) {
+        sheet.getRange(i + 1, 9).setValue("CANCELADO");
+      }
+    }
+    MailApp.sendEmail(
+      MI_EMAIL,
+      `Turno Cancelado: ${data.code} (${data.name})`,
+      `El paciente ${data.name} canceló su turno del ${data.date} a las ${data.time} hs (${DIRECCION_CONSULTORIO}).`
+    );
+    if (data.email) {
+      MailApp.sendEmail(
+        data.email,
+        `Cancelación Confirmada - Turno ${data.code} | Ramiro Bueno`,
+        `Hola ${data.name}, te confirmamos que tu turno del ${data.date} a las ${data.time} hs fue cancelado correctamente.`
+      );
+    }
+  }
+
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function enviarRecordatorios24Hs() {
+  const sheet = obtenerHojaTurnos();
+  const rows = sheet.getDataRange().getValues();
+  const ahora = new Date();
+
+  for (let i = 1; i < rows.length; i++) {
+    const [code, name, phone, email, date, time, valor, iso, estado, recordatorio] = rows[i];
+    if (estado === "CONFIRMADO" && recordatorio === "PENDIENTE" && iso) {
+      const turnoDate = new Date(iso);
+      const horasFaltantes = (turnoDate - ahora) / (1000 * 60 * 60);
+      if (horasFaltantes > 0 && horasFaltantes <= 24) {
+        const msgRec = `¡Hola ${name}! Te recuerdo tu turno de Evaluación Antropométrica ISAK mañana ${date} a las ${time} hs.\n\n📍 Dirección: ${DIRECCION_CONSULTORIO}\n💵 Valor de la sesión: ${valor || VALOR_SESION}\n\nRecordá venir con ropa cómoda (top/short ajustado) y evitar cremas o ejercicio intenso previo. ¡Nos vemos!`;
+        enviarWhatsApp(phone, msgRec);
+        if (email) {
+          MailApp.sendEmail(
+            email,
+            `Recordatorio de Turno Mañana - Antropometría ISAK (${code})`,
+            `¡Hola ${name}!\n\nTe recordamos tu turno de Evaluación Antropométrica ISAK mañana ${date} a las ${time} hs.\nDirección: ${DIRECCION_CONSULTORIO}\nValor de la sesión: ${valor || VALOR_SESION}\n\nRecordá asistir con ropa cómoda (top/short ajustado) y evitar cremas o ejercicio intenso 12 hs antes.\n\n¡Nos vemos!\nRamiro Bueno`
+          );
+        }
+        sheet.getRange(i + 1, 10).setValue("ENVIADO");
+      }
+    }
+  }
+}
+
+function enviarWhatsApp(telefono, texto) {
+  if (!WHATSAPP_TOKEN || WHATSAPP_TOKEN === "TU_TOKEN_API_WHATSAPP") return;
+  UrlFetchApp.fetch(WHATSAPP_API_URL, {
+    method: "post",
+    contentType: "application/json",
+    headers: { "Authorization": "Bearer " + WHATSAPP_TOKEN },
+    payload: JSON.stringify({ to: telefono, body: texto })
+  });
+}</pre>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>© 2026 Ramiro Bueno · Antropometría ISAK Nivel 1 · Presencial — Lugano, CABA</span>
+            <div class="flex items-center gap-4">
+                <a href="mailto:buenoramiro57@gmail.com" class="text-slate-600 hover:text-teal-700 transition-colors">
+                    buenoramiro57@gmail.com
+                </a>
+                <a href="https://wa.me/5491123226505" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-semibold hover:underline flex items-center gap-1">
+                    <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                    +54 11 2322-6505
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica Completa de la Aplicación -->
+    <script>
+        // =========================================================================
+        // 1. CONSTANTES Y ESTADO GLOBAL
+        // =========================================================================
+        const STORAGE_KEY_BOOKINGS = 'isak_ramiro_bookings_v3';
+        const STORAGE_KEY_SETTINGS = 'isak_ramiro_settings_v3';
+        const SESSION_KEY_ADMIN = 'isak_ramiro_admin_auth_v3';
+        const HOURS_LIST = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+        const RAMIRO_WA = '5491123226505';
+        const ADMIN_PIN = '2026';
+        const EXACT_ADDRESS = 'Zelarrayan 5910, Lugano, CABA';
+        const SESSION_PRICE = '$25.000';
+
+        // URLs gratuitas configuradas de forma permanente para todos los dispositivos
+        const DEFAULT_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzBGlzwKTB7ml9uiUDDxFSqRzavOqFEFnqGghFXLIn0AAAwAh8goInOxeDf0MtIzTODQw/exec';
+        const DEFAULT_FIREBASE_URL = 'https://turnos-ramiro-default-rtdb.firebaseio.com';
+
+        let bookings = [];
+        let settings = {
+            webhookUrl: DEFAULT_WEBHOOK_URL,
+            firebaseUrl: DEFAULT_FIREBASE_URL
+        };
+        let availableDays = [];
+        let selectedDate = null;
+        let selectedHour = null;
+        let lastConfirmedBooking = null;
+        let isAdminAuthenticated = false;
+
+        // =========================================================================
+        // 2. UTILIDADES DE FECHA, FORMATO Y NOTIFICACIONES
+        // =========================================================================
+        function toLocalDateStr(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function formatDateReadable(dateStr) {
+            if (!dateStr) return '';
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const dias = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+            const meses = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+            return `${dias[dateObj.getDay()]} ${d} de ${meses[m - 1]}`;
+        }
+
+        function getDayShortParts(dateStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const dateObj = new Date(y, m - 1, d);
+            const dias = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            const meses = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            return {
+                dayName: dias[dateObj.getDay()],
+                dayNum: d,
+                monthName: meses[m - 1]
+            };
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const colors = {
+                success: 'bg-emerald-900 text-white border-emerald-700',
+                error: 'bg-rose-900 text-white border-rose-700',
+                warning: 'bg-amber-900 text-white border-amber-700',
+                info: 'bg-slate-900 text-white border-slate-700'
+            };
+
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-medium flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.innerHTML = `<span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-6px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            const titleEl = document.getElementById('modal-title');
+            const msgEl = document.getElementById('modal-message');
+            const cancelBtn = document.getElementById('modal-cancel-btn');
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const close = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            cancelBtn.onclick = close;
+            confirmBtn.onclick = () => {
+                close();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+        }
+
+        function copyTextToClipboard(text, successMsg = 'Copiado al portapapeles') {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast(successMsg, 'success'))
+                    .catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg, 'success');
+            } catch (e) {
+                showToast('No se pudo copiar automáticamente', 'error');
+            }
+            document.body.removeChild(ta);
+        }
+
+        // =========================================================================
+        // 3. PERSISTENCIA (LOCALSTORAGE + FIREBASE REALTIME DB)
+        // =========================================================================
+        function loadLocalState() {
+            try {
+                const rawBookings = localStorage.getItem(STORAGE_KEY_BOOKINGS);
+                bookings = rawBookings ? JSON.parse(rawBookings) : [];
+            } catch (e) {
+                bookings = [];
+            }
+
+            try {
+                const rawSettings = localStorage.getItem(STORAGE_KEY_SETTINGS);
+                if (rawSettings) {
+                    const parsed = JSON.parse(rawSettings);
+                    settings = {
+                        webhookUrl: (parsed.webhookUrl && parsed.webhookUrl.trim()) ? parsed.webhookUrl.trim() : DEFAULT_WEBHOOK_URL,
+                        firebaseUrl: (parsed.firebaseUrl && parsed.firebaseUrl.trim()) ? parsed.firebaseUrl.trim() : DEFAULT_FIREBASE_URL
+                    };
+                }
+            } catch (e) {
+                // Mantener valores por defecto
+            }
+
+            isAdminAuthenticated = sessionStorage.getItem(SESSION_KEY_ADMIN) === 'true';
+        }
+
+        function saveLocalState() {
+            try {
+                localStorage.setItem(STORAGE_KEY_BOOKINGS, JSON.stringify(bookings));
+                localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(settings));
+            } catch (e) {
+                console.error('Error guardando en localStorage:', e);
+            }
+        }
+
+        function getNormalizedFirebaseUrl() {
+            if (!settings.firebaseUrl) return '';
+            let clean = settings.firebaseUrl.trim().replace(/\/+$/, '');
+            if (!clean) return '';
+            return `${clean}/isak_bookings.json`;
+        }
+
+        async function syncFromCloud() {
+            const url = getNormalizedFirebaseUrl();
+            const syncDot = document.getElementById('sync-dot');
+            const syncText = document.getElementById('sync-text');
+
+            if (!url) {
+                if (syncDot) syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+                if (syncText) syncText.textContent = 'Agenda activa';
+                return;
+            }
+
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('Error de red con Firebase');
+                const data = await res.json();
+                if (Array.isArray(data)) {
+                    bookings = data.filter(Boolean);
+                } else if (data && typeof data === 'object') {
+                    bookings = Object.values(data).filter(Boolean);
+                } else {
+                    bookings = [];
+                }
+                saveLocalState();
+                if (syncDot) syncDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+                if (syncText) syncText.textContent = 'Sincronizado en la nube';
+            } catch (err) {
+                console.warn('No se pudo leer de Firebase, usando caché local:', err);
+                if (syncDot) syncDot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400';
+                if (syncText) syncText.textContent = 'Modo local activo';
+            }
+        }
+
+        async function saveState() {
+            saveLocalState();
+            const url = getNormalizedFirebaseUrl();
+            if (!url) return;
+
+            try {
+                await fetch(url, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookings)
+                });
+            } catch (err) {
+                console.warn('No se pudo escribir en Firebase:', err);
+            }
+        }
+
+        async function sendToWebhook(payload) {
+            const url = (settings.webhookUrl || '').trim();
+            if (!url) return 'sin_webhook';
+
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                return 'enviado';
+            } catch (err) {
+                console.error('Error enviando al Webhook:', err);
+                return 'error';
+            }
+        }
+
+        // =========================================================================
+        // 4. NAVEGACIÓN POR PESTAÑAS
+        // =========================================================================
+        function switchTab(tabName) {
+            const tabs = ['reservar', 'consultar', 'admin'];
+            tabs.forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (!view || !btn) return;
+
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    btn.className = 'tab-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold transition-all flex items-center justify-center gap-2 bg-white text-teal-800 shadow-sm whitespace-nowrap';
+                } else {
+                    view.classList.add('hidden');
+                    btn.className = 'tab-btn flex-1 py-2.5 px-4 rounded-xl text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2 whitespace-nowrap';
+                }
+            });
+
+            if (tabName === 'admin') {
+                updateAdminAuthUI();
+            }
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 5. CALENDARIO Y RESERVA DE TURNOS
+        // =========================================================================
+        function getMinAllowedDateStr() {
+            const now = new Date();
+            const minDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);
+            return toLocalDateStr(minDate);
+        }
+
+        function generateNextWeekdays() {
+            const result = [];
+            const now = new Date();
+            // Anticipación mínima: 2 días antes del turno
+            const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2);
+            // Habilita días hábiles hasta el último día del mes siguiente inclusive (ej. en diciembre cubre hasta el 31 de enero)
+            const maxDate = new Date(now.getFullYear(), now.getMonth() + 2, 0);
+
+            const mesesNombres = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            const rangeLabel = document.getElementById('calendar-range-label');
+            if (rangeLabel) {
+                rangeLabel.textContent = `Hasta ${mesesNombres[maxDate.getMonth()]} inclusive · Mín. 2 días antes`;
+            }
+
+            let safety = 0;
+            while (cursor <= maxDate && safety < 90) {
+                const dow = cursor.getDay();
+                if (dow >= 1 && dow <= 5) {
+                    result.push(toLocalDateStr(cursor));
+                }
+                cursor.setDate(cursor.getDate() + 1);
+                safety++;
+            }
+            availableDays = result;
+            if (!selectedDate || !availableDays.includes(selectedDate)) {
+                selectedDate = availableDays[0] || null;
+            }
+        }
+
+        function isSlotOccupied(dateStr, hourStr) {
+            const minAllowedStr = getMinAllowedDateStr();
+
+            if (dateStr < minAllowedStr) {
+                return { occupied: true, reason: 'Mín. 2 días antes' };
+            }
+
+            const match = bookings.find(item => {
+                if (item.date !== dateStr) return false;
+                if (item.status === 'confirmed' && item.time === hourStr) return true;
+                if (item.status === 'blocked' && (item.time === 'ALL' || item.time === hourStr)) return true;
+                return false;
+            });
+
+            if (match) {
+                return {
+                    occupied: true,
+                    reason: match.status === 'blocked' ? 'No disponible' : 'Ocupado'
+                };
+            }
+
+            return { occupied: false, reason: '' };
+        }
+
+        function renderDays() {
+            const grid = document.getElementById('days-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            availableDays.forEach(dateStr => {
+                const parts = getDayShortParts(dateStr);
+                const isSelected = dateStr === selectedDate;
+                const freeCount = HOURS_LIST.filter(h => !isSlotOccupied(dateStr, h).occupied).length;
+                const isFull = freeCount === 0;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = isFull;
+                btn.onclick = () => {
+                    selectedDate = dateStr;
+                    selectedHour = null;
+                    renderDays();
+                    renderTimeSlots();
+                    updateBookingSummary();
+                };
+
+                if (isSelected) {
+                    btn.className = 'p-3 rounded-xl border-2 border-teal-700 bg-teal-50/80 text-left transition-all shadow-sm';
+                } else if (isFull) {
+                    btn.className = 'p-3 rounded-xl border border-slate-100 bg-slate-50 text-slate-400 text-left cursor-not-allowed opacity-60';
+                } else {
+                    btn.className = 'p-3 rounded-xl border border-slate-200 hover:border-teal-600/60 hover:bg-teal-50/30 bg-white text-left transition-all';
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider ${isSelected ? 'text-teal-700' : 'text-slate-400'}">${parts.dayName}</span>
+                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded ${isFull ? 'bg-slate-200 text-slate-500' : 'bg-emerald-50 text-emerald-700'}">${isFull ? 'Completo' : `${freeCount} disp.`}</span>
+                    </div>
+                    <div class="text-base font-extrabold text-slate-900 mt-0.5">${parts.dayNum} ${parts.monthName}</div>
+                `;
+
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderTimeSlots() {
+            const grid = document.getElementById('slots-grid');
+            const label = document.getElementById('selected-date-label');
+            if (!grid || !label) return;
+
+            if (!selectedDate) {
+                label.textContent = 'Elegí una fecha';
+                grid.innerHTML = '<p class="col-span-full text-xs text-slate-400">Seleccioná un día disponible para ver los horarios.</p>';
+                return;
+            }
+
+            label.textContent = formatDateReadable(selectedDate);
+            grid.innerHTML = '';
+
+            HOURS_LIST.forEach(hourStr => {
+                const status = isSlotOccupied(selectedDate, hourStr);
+                const isSelected = selectedHour === hourStr && !status.occupied;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = status.occupied;
+                btn.onclick = () => {
+                    selectedHour = hourStr;
+                    renderTimeSlots();
+                    updateBookingSummary();
+                };
+
+                if (status.occupied) {
+                    btn.className = 'py-2.5 px-3 rounded-xl border border-slate-100 bg-slate-100/80 text-slate-400 text-xs font-medium cursor-not-allowed flex flex-col items-center justify-center';
+                    btn.innerHTML = `
+                        <span class="line-through">${hourStr} hs</span>
+                        <span class="text-[10px] text-rose-500 font-semibold mt-0.5">${status.reason}</span>
+                    `;
+                } else if (isSelected) {
+                    btn.className = 'py-2.5 px-3 rounded-xl border-2 border-teal-700 bg-teal-700 text-white text-xs font-bold shadow-sm flex flex-col items-center justify-center transition-all';
+                    btn.innerHTML = `
+                        <span>${hourStr} hs</span>
+                        <span class="text-[10px] text-teal-100 font-medium mt-0.5">Seleccionado</span>
+                    `;
+                } else {
+                    btn.className = 'py-2.5 px-3 rounded-xl border border-slate-200 hover:border-teal-600 hover:bg-teal-50/40 bg-white text-slate-800 text-xs font-semibold flex flex-col items-center justify-center transition-all';
+                    btn.innerHTML = `
+                        <span>${hourStr} hs</span>
+                        <span class="text-[10px] text-emerald-700 font-medium mt-0.5">Disponible</span>
+                    `;
+                }
+
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateBookingSummary() {
+            const summaryEl = document.getElementById('summary-text');
+            const submitBtn = document.getElementById('submit-booking-btn');
+            if (!summaryEl || !submitBtn) return;
+
+            if (selectedDate && selectedHour) {
+                summaryEl.innerHTML = `Turno seleccionado: <strong>${formatDateReadable(selectedDate)} a las ${selectedHour} hs</strong> (1 hora).`;
+                submitBtn.disabled = false;
+            } else if (selectedDate) {
+                summaryEl.textContent = `Día elegido: ${formatDateReadable(selectedDate)}. Seleccioná ahora un horario.`;
+                submitBtn.disabled = true;
+            } else {
+                summaryEl.textContent = 'Seleccioná un día y un horario a la izquierda.';
+                submitBtn.disabled = true;
+            }
+        }
+
+        function generateUniqueBookingCode() {
+            const existingCodes = new Set(bookings.map(b => b.code));
+            let code = '';
+            do {
+                const rand = Math.floor(1000 + Math.random() * 9000);
+                code = `ISAK-${rand}`;
+            } while (existingCodes.has(code));
+            return code;
+        }
+
+        function formatPhoneForApi(prefix, rawPhone) {
+            const cleanPrefix = String(prefix || '+54 9').replace(/\D/g, '');
+            let cleanNum = String(rawPhone || '').replace(/\D/g, '');
+            if (cleanNum.startsWith('0')) cleanNum = cleanNum.slice(1);
+            if (cleanNum.startsWith('15') && cleanNum.length >= 10) {
+                cleanNum = cleanNum.slice(2);
+            }
+            return `${cleanPrefix}${cleanNum}`;
+        }
+
+        async function handleBookingSubmit(e) {
+            e.preventDefault();
+            if (!selectedDate || !selectedHour) {
+                showToast('Por favor seleccioná un día y un horario.', 'warning');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submit-booking-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Confirmando turno...</span>`;
+
+            try {
+                await syncFromCloud();
+
+                if (isSlotOccupied(selectedDate, selectedHour).occupied) {
+                    showToast('Ese horario acaba de ser reservado. Por favor elegí otro.', 'error');
+                    renderDays();
+                    renderTimeSlots();
+                    updateBookingSummary();
+                    return;
+                }
+
+                const name = document.getElementById('patient-name').value.trim();
+                const email = document.getElementById('patient-email').value.trim();
+                const prefix = document.getElementById('patient-phone-prefix').value.trim();
+                const rawPhone = document.getElementById('patient-phone').value.trim();
+                const notes = document.getElementById('patient-notes').value.trim();
+
+                const formattedPhone = formatPhoneForApi(prefix, rawPhone);
+                if (formattedPhone.length < 10) {
+                    showToast('Ingresá un número de teléfono / WhatsApp válido.', 'warning');
+                    return;
+                }
+
+                const code = generateUniqueBookingCode();
+                const dateTimeISO = `${selectedDate}T${selectedHour}:00-03:00`;
+
+                const webhookPayload = {
+                    event: 'booking_created',
+                    code: code,
+                    name: name,
+                    phone: formattedPhone,
+                    email: email,
+                    notes: notes,
+                    date: formatDateReadable(selectedDate),
+                    rawDate: selectedDate,
+                    time: selectedHour,
+                    dateTimeISO: dateTimeISO,
+                    modality: 'Presencial — Lugano, CABA',
+                    address: EXACT_ADDRESS,
+                    fee: SESSION_PRICE
+                };
+
+                const webhookStatus = await sendToWebhook(webhookPayload);
+
+                const newBooking = {
+                    id: Date.now().toString(),
+                    code: code,
+                    name: name,
+                    phone: formattedPhone,
+                    displayPhone: `${prefix} ${rawPhone}`,
+                    email: email,
+                    notes: notes,
+                    date: selectedDate,
+                    time: selectedHour,
+                    dateTimeISO: dateTimeISO,
+                    modality: 'Presencial — Lugano, CABA',
+                    address: EXACT_ADDRESS,
+                    fee: SESSION_PRICE,
+                    status: 'confirmed',
+                    webhookStatus: webhookStatus,
+                    createdAt: new Date().toISOString()
+                };
+
+                bookings.push(newBooking);
+                await saveState();
+
+                lastConfirmedBooking = newBooking;
+                showBookingSuccess(newBooking);
+                showToast('¡Turno confirmado con éxito!', 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Ocurrió un error al confirmar. Intentá nuevamente.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Confirmar Reserva de Turno</span>`;
+                lucide.createIcons();
+            }
+        }
+
+        function showBookingSuccess(booking) {
+            document.getElementById('booking-flow').classList.add('hidden');
+            const successBox = document.getElementById('booking-success');
+            successBox.classList.remove('hidden');
+
+            document.getElementById('success-code').textContent = booking.code;
+            document.getElementById('success-details').innerHTML = `
+                <div class="flex justify-between"><span class="text-slate-500">Paciente:</span><span class="font-semibold text-slate-800">${booking.name}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Modalidad:</span><span class="font-semibold text-teal-800">Presencial — Lugano, CABA</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Dirección:</span><span class="font-bold text-slate-900">${EXACT_ADDRESS}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Fecha y Hora:</span><span class="font-semibold text-slate-800">${formatDateReadable(booking.date)} · ${booking.time} hs</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">WhatsApp:</span><span class="font-medium text-slate-700">+${booking.phone}</span></div>
+                <div class="flex justify-between"><span class="text-slate-500">Valor de la sesión:</span><span class="font-bold text-teal-800">${booking.fee || SESSION_PRICE}</span></div>
+            `;
+
+            const waText = encodeURIComponent(`¡Hola Ramiro! Acabo de confirmar mi turno para Evaluación Antropométrica ISAK.\n\n• Nombre: ${booking.name}\n• Fecha: ${formatDateReadable(booking.date)}\n• Hora: ${booking.time} hs\n• Dirección: ${EXACT_ADDRESS}\n• Valor de la sesión: ${booking.fee || SESSION_PRICE}\n• Código: ${booking.code}`);
+            document.getElementById('success-wa-btn').href = `https://wa.me/${RAMIRO_WA}?text=${waText}`;
+
+            const [y, m, d] = booking.date.split('-');
+            const [hh, min] = booking.time.split(':');
+            const startCal = `${y}${m}${d}T${hh}${min}00`;
+            const endHour = String(Number(hh) + 1).padStart(2, '0');
+            const endCal = `${y}${m}${d}T${endHour}${min}00`;
+
+            const calTitle = encodeURIComponent('Antropometría ISAK - Ramiro Bueno');
+            const calLocation = encodeURIComponent(EXACT_ADDRESS);
+            const calDetails = encodeURIComponent(`Código de reserva: ${booking.code}\nDirección: ${EXACT_ADDRESS}\nValor de la sesión: ${booking.fee || SESSION_PRICE}\nPreparación: Asistir con ropa cómoda (top/short ajustado), evitar ejercicio intenso 12 hs antes y evitar cremas en la piel.\nContacto Ramiro: +54 11 2322-6505`);
+            document.getElementById('success-gcal-btn').href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${calTitle}&dates=${startCal}/${endCal}&details=${calDetails}&location=${calLocation}`;
+
+            lucide.createIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyBookingCode() {
+            if (!lastConfirmedBooking) return;
+            copyTextToClipboard(lastConfirmedBooking.code, `Código ${lastConfirmedBooking.code} copiado`);
+        }
+
+        function resetBookingView() {
+            document.getElementById('booking-form').reset();
+            document.getElementById('patient-phone-prefix').value = '+54 9';
+            selectedHour = null;
+            document.getElementById('booking-success').classList.add('hidden');
+            document.getElementById('booking-flow').classList.remove('hidden');
+            generateNextWeekdays();
+            renderDays();
+            renderTimeSlots();
+            updateBookingSummary();
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 6. CONSULTAR Y CANCELAR TURNO (REGLA DE 24 HORAS)
+        // =========================================================================
+        async function handleSearchBooking(e) {
+            e.preventDefault();
+            const query = document.getElementById('search-query').value.trim().toLowerCase();
+            const resultsEl = document.getElementById('search-results');
+            if (!query || !resultsEl) return;
+
+            await syncFromCloud();
+
+            const matches = bookings.filter(b =>
+                b.status === 'confirmed' &&
+                (b.code.toLowerCase() === query || b.email.toLowerCase() === query)
+            );
+
+            if (matches.length === 0) {
+                resultsEl.innerHTML = `
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center text-xs text-slate-600">
+                        No encontramos turnos activos con <strong>"${query}"</strong>. Verificá tu código de reserva o correo electrónico.
+                    </div>
+                `;
+                return;
+            }
+
+            resultsEl.innerHTML = '';
+            const now = new Date();
+
+            matches.forEach(turno => {
+                const turnoDate = new Date(turno.dateTimeISO);
+                const hoursDiff = (turnoDate - now) / (1000 * 60 * 60);
+                const canCancelOnline = hoursDiff >= 24;
+
+                let footerHtml = '';
+                if (hoursDiff <= 0) {
+                    footerHtml = `<div class="pt-3 border-t border-slate-100 text-xs text-slate-500">Este turno ya ha transcurrido.</div>`;
+                } else if (canCancelOnline) {
+                    footerHtml = `
+                        <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span class="text-[11px] text-emerald-700 font-medium">Faltan más de 24 hs · Cancelación online disponible</span>
+                            <button onclick="requestCancelUserBooking('${turno.id}')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-colors">
+                                Cancelar Turno
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    const waHelpMsg = encodeURIComponent(`Hola Ramiro, tengo un turno reservado (${turno.code}) para el ${formatDateReadable(turno.date)} a las ${turno.time} hs (faltan menos de 24 hs) y necesito consultarte por una reprogramación/cancelación.`);
+                    footerHtml = `
+                        <div class="pt-3 border-t border-slate-100 space-y-2">
+                            <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
+                                Faltan menos de <strong>24 horas</strong> para el turno, por lo que la cancelación automática web ya no está habilitada. Escribime por WhatsApp para avisarme.
+                            </p>
+                            <a href="https://wa.me/${RAMIRO_WA}?text=${waHelpMsg}" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>Avisar a Ramiro por WhatsApp</span>
+                            </a>
+                        </div>
+                    `;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl border border-slate-200 bg-slate-50/60 space-y-3';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">${turno.code}</span>
+                        <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Confirmado</span>
+                    </div>
+                    <div class="text-sm font-bold text-slate-900">${turno.name}</div>
+                    <div class="text-xs font-semibold text-teal-800">📍 ${EXACT_ADDRESS}</div>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-slate-600">
+                        <div><span class="text-slate-400">Fecha:</span> <strong class="text-slate-800">${formatDateReadable(turno.date)}</strong></div>
+                        <div><span class="text-slate-400">Horario:</span> <strong class="text-slate-800">${turno.time} hs</strong></div>
+                        <div class="col-span-2"><span class="text-slate-400">Valor de la sesión:</span> <strong class="text-teal-800">${turno.fee || SESSION_PRICE}</strong></div>
+                    </div>
+                    ${footerHtml}
+                `;
+                resultsEl.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function requestCancelUserBooking(bookingId) {
+            const turno = bookings.find(b => b.id === bookingId);
+            if (!turno) return;
+
+            openConfirmModal(
+                'Cancelar Turno',
+                `¿Estás seguro de que querés cancelar tu turno del ${formatDateReadable(turno.date)} a las ${turno.time} hs (${turno.code})? El horario volverá a quedar libre en la agenda.`,
+                () => executeCancelUserBooking(bookingId)
+            );
+        }
+
+        async function executeCancelUserBooking(bookingId) {
+            const idx = bookings.findIndex(b => b.id === bookingId);
+            if (idx === -1) return;
+
+            const turno = bookings[idx];
+            bookings.splice(idx, 1);
+            await saveState();
+
+            await sendToWebhook({
+                event: 'booking_cancelled',
+                code: turno.code,
+                name: turno.name,
+                phone: turno.phone,
+                email: turno.email,
+                date: turno.date,
+                time: turno.time,
+                dateTimeISO: turno.dateTimeISO,
+                modality: 'Presencial — Lugano, CABA',
+                address: EXACT_ADDRESS,
+                fee: turno.fee || SESSION_PRICE
+            });
+
+            renderDays();
+            renderTimeSlots();
+            showToast('Tu turno fue cancelado y el horario quedó liberado.', 'success');
+            document.getElementById('search-booking-form').dispatchEvent(new Event('submit'));
+        }
+
+        // =========================================================================
+        // 7. PANEL PROFESIONAL (ADMIN)
+        // =========================================================================
+        function updateAdminAuthUI() {
+            const loginBox = document.getElementById('admin-login-box');
+            const dashboard = document.getElementById('admin-dashboard');
+            if (!loginBox || !dashboard) return;
+
+            if (isAdminAuthenticated) {
+                loginBox.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+                document.getElementById('webhook-url-input').value = settings.webhookUrl || '';
+                document.getElementById('firebase-url-input').value = settings.firebaseUrl || '';
+                renderAdminAppointments();
+            } else {
+                loginBox.classList.remove('hidden');
+                dashboard.classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pin = document.getElementById('admin-pin-input').value.trim();
+            if (pin === ADMIN_PIN) {
+                isAdminAuthenticated = true;
+                sessionStorage.setItem(SESSION_KEY_ADMIN, 'true');
+                document.getElementById('admin-pin-input').value = '';
+                updateAdminAuthUI();
+                showToast('Bienvenido, Ramiro', 'success');
+            } else {
+                showToast('PIN incorrecto', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            sessionStorage.removeItem(SESSION_KEY_ADMIN);
+            updateAdminAuthUI();
+            showToast('Sesión cerrada', 'info');
+        }
+
+        function switchAdminSubtab(subtab) {
+            const agendaView = document.getElementById('admin-subtab-agenda');
+            const autoView = document.getElementById('admin-subtab-automatizacion');
+            const btnAgenda = document.getElementById('subtab-btn-agenda');
+            const btnAuto = document.getElementById('subtab-btn-automatizacion');
+
+            if (subtab === 'agenda') {
+                agendaView.classList.remove('hidden');
+                autoView.classList.add('hidden');
+                btnAgenda.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white transition-colors flex items-center gap-1.5';
+                btnAuto.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors flex items-center gap-1.5';
+            } else {
+                agendaView.classList.add('hidden');
+                autoView.classList.remove('hidden');
+                btnAuto.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white transition-colors flex items-center gap-1.5';
+                btnAgenda.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors flex items-center gap-1.5';
+            }
+            lucide.createIcons();
+        }
+
+        function renderAdminAppointments() {
+            const listEl = document.getElementById('admin-appointments-list');
+            const badgeEl = document.getElementById('admin-count-badge');
+            const filterInput = document.getElementById('admin-search-filter');
+            if (!listEl) return;
+
+            const filterText = (filterInput ? filterInput.value : '').trim().toLowerCase();
+
+            const now = new Date();
+            const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+            const tomorrowStr = toLocalDateStr(tomorrow);
+
+            const sorted = [...bookings].sort((a, b) => {
+                const keyA = `${a.date} ${a.time}`;
+                const keyB = `${b.date} ${b.time}`;
+                return keyA.localeCompare(keyB);
+            });
+
+            const confirmedCount = sorted.filter(i => i.status === 'confirmed').length;
+            if (badgeEl) badgeEl.textContent = `${confirmedCount} activo${confirmedCount === 1 ? '' : 's'}`;
+
+            const filtered = sorted.filter(item => {
+                if (!filterText) return true;
+                const haystack = `${item.name || ''} ${item.code || ''} ${item.date || ''} ${item.email || ''} ${item.reason || ''}`.toLowerCase();
+                return haystack.includes(filterText);
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-6 rounded-xl bg-slate-50 border border-slate-100 text-center text-xs text-slate-500">
+                        No hay turnos ni bloqueos registrados para mostrar.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = '';
+
+            filtered.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-xl border border-slate-200 bg-white space-y-3 shadow-xs';
+
+                if (item.status === 'blocked') {
+                    card.className = 'p-4 rounded-xl border border-amber-200 bg-amber-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-900 text-[10px] font-bold uppercase">Bloqueo Manual</span>
+                                <span class="text-sm font-bold text-slate-900">${formatDateReadable(item.date)} · ${item.time === 'ALL' ? 'Todo el día' : `${item.time} hs`}</span>
+                            </div>
+                            ${item.reason ? `<p class="text-xs text-slate-600 mt-1">Motivo: ${item.reason}</p>` : ''}
+                        </div>
+                        <button onclick="adminDeleteItem('${item.id}')" class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">
+                            Desbloquear
+                        </button>
+                    `;
+                } else {
+                    const isTomorrow = item.date === tomorrowStr;
+                    const tomorrowBadge = isTomorrow
+                        ? '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold tracking-wide">Turno mañana — Recordatorio 24hs</span>'
+                        : '';
+
+                    const webhookBadge = item.webhookStatus === 'enviado'
+                        ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-semibold">Mail enviado</span>'
+                        : '<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-semibold">Registrado</span>';
+
+                    const confirmWaMsg = encodeURIComponent(`¡Hola ${item.name}! Soy Ramiro Bueno. Te confirmo tu turno para Evaluación Antropométrica ISAK el ${formatDateReadable(item.date)} a las ${item.time} hs.\n\n📍 Dirección: ${EXACT_ADDRESS}\n💵 Valor de la sesión: ${item.fee || SESSION_PRICE}\n🔑 Código: ${item.code}\n\nRecordá asistir con ropa cómoda (top/short ajustado) y evitar cremas o ejercicio intenso 12 hs antes. ¡Nos vemos!`);
+
+                    const reminderWaMsg = encodeURIComponent(`¡Hola ${item.name}! Soy Ramiro Bueno. Te recuerdo tu turno de Evaluación Antropométrica ISAK para ${isTomorrow ? 'mañana' : 'el'} ${formatDateReadable(item.date)} a las ${item.time} hs.\n\n📍 Dirección: ${EXACT_ADDRESS}\n💵 Valor de la sesión: ${item.fee || SESSION_PRICE}\n\nRecordá asistir con ropa cómoda (top/short ajustado) y evitar cremas o ejercicio intenso previo. ¡Nos vemos!`);
+
+                    card.innerHTML = `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200">${item.code}</span>
+                                    <span class="text-sm font-bold text-slate-900">${formatDateReadable(item.date)} · ${item.time} hs</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">${item.fee || SESSION_PRICE}</span>
+                                    ${tomorrowBadge}
+                                    ${webhookBadge}
+                                </div>
+                                <div class="text-sm font-semibold text-slate-800 mt-1">${item.name}</div>
+                                <div class="text-xs text-slate-500">Tel: +${item.phone} · Email: ${item.email}</div>
+                                ${item.notes ? `<div class="text-xs text-slate-600 mt-1 italic">"${item.notes}"</div>` : ''}
+                            </div>
+                        </div>
+
+                        <div class="pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a href="https://wa.me/${item.phone}?text=${confirmWaMsg}" target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                                    <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                                    <span>Confirmación WA</span>
+                                </a>
+                                <a href="https://wa.me/${item.phone}?text=${reminderWaMsg}" target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-1.5 rounded-lg ${isTomorrow ? 'bg-amber-600 hover:bg-amber-700' : 'bg-emerald-600 hover:bg-emerald-700'} text-white text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                    <span>Recordatorio 24hs WA</span>
+                                </a>
+                            </div>
+                            <button onclick="adminDeleteItem('${item.id}')" class="px-3 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 text-xs font-semibold transition-colors">
+                                Cancelar Turno
+                            </button>
+                        </div>
+                    `;
+                }
+                listEl.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function adminDeleteItem(itemId) {
+            const item = bookings.find(b => b.id === itemId);
+            if (!item) return;
+
+            const isBlock = item.status === 'blocked';
+            openConfirmModal(
+                isBlock ? 'Quitar Bloqueo' : 'Cancelar Turno del Paciente',
+                isBlock
+                    ? `¿Liberar nuevamente el horario bloqueado del ${formatDateReadable(item.date)}?`
+                    : `¿Cancelar el turno de ${item.name} (${item.code}) del ${formatDateReadable(item.date)} a las ${item.time} hs?`,
+                async () => {
+                    const idx = bookings.findIndex(b => b.id === itemId);
+                    if (idx === -1) return;
+                    bookings.splice(idx, 1);
+                    await saveState();
+
+                    if (!isBlock) {
+                        await sendToWebhook({
+                            event: 'booking_cancelled',
+                            code: item.code,
+                            name: item.name,
+                            phone: item.phone,
+                            email: item.email,
+                            date: item.date,
+                            time: item.time,
+                            dateTimeISO: item.dateTimeISO,
+                            modality: 'Presencial — Lugano, CABA',
+                            address: EXACT_ADDRESS,
+                            fee: item.fee || SESSION_PRICE
+                        });
+                    }
+
+                    renderDays();
+                    renderTimeSlots();
+                    renderAdminAppointments();
+                    showToast(isBlock ? 'Horario desbloqueado' : 'Turno cancelado', 'success');
+                }
+            );
+        }
+
+        async function handleManualBlock(e) {
+            e.preventDefault();
+            const dateVal = document.getElementById('block-date').value;
+            const hourVal = document.getElementById('block-hour').value;
+            const reasonVal = document.getElementById('block-reason').value.trim();
+
+            if (!dateVal) {
+                showToast('Seleccioná una fecha para bloquear.', 'warning');
+                return;
+            }
+
+            bookings.push({
+                id: 'blk_' + Date.now(),
+                status: 'blocked',
+                date: dateVal,
+                time: hourVal,
+                reason: reasonVal,
+                createdAt: new Date().toISOString()
+            });
+
+            await saveState();
+            document.getElementById('manual-block-form').reset();
+            renderDays();
+            renderTimeSlots();
+            renderAdminAppointments();
+            showToast('Horario bloqueado en el calendario.', 'success');
+        }
+
+        // =========================================================================
+        // 8. CONFIGURACIÓN DE WEBHOOK Y APPS SCRIPT
+        // =========================================================================
+        function handleSaveAutomationSettings(e) {
+            e.preventDefault();
+            settings.webhookUrl = document.getElementById('webhook-url-input').value.trim() || DEFAULT_WEBHOOK_URL;
+            saveLocalState();
+            showToast('URL del Webhook guardada.', 'success');
+        }
+
+        async function saveFirebaseUrl() {
+            settings.firebaseUrl = document.getElementById('firebase-url-input').value.trim() || DEFAULT_FIREBASE_URL;
+            saveLocalState();
+            await syncFromCloud();
+            renderDays();
+            renderTimeSlots();
+            renderAdminAppointments();
+            showToast('Configuración de nube actualizada.', 'success');
+        }
+
+        async function testWebhookConnection() {
+            const url = document.getElementById('webhook-url-input').value.trim() || DEFAULT_WEBHOOK_URL;
+            settings.webhookUrl = url;
+            saveLocalState();
+
+            const testPayload = {
+                event: 'test_webhook',
+                code: 'ISAK-TEST',
+                name: 'Paciente de Prueba',
+                phone: RAMIRO_WA,
+                email: 'buenoramiro57@gmail.com',
+                notes: 'Prueba automática desde Panel Profesional',
+                date: 'Prueba de conexión',
+                time: '10:00',
+                dateTimeISO: new Date(Date.now() + 48 * 3600 * 1000).toISOString(),
+                modality: 'Presencial — Lugano, CABA',
+                address: EXACT_ADDRESS,
+                fee: SESSION_PRICE
+            };
+
+            const res = await sendToWebhook(testPayload);
+            if (res === 'enviado') {
+                showToast('Prueba enviada al Webhook. Revisá tu Google Sheet y mail.', 'success');
+            } else {
+                showToast('No se pudo conectar con la URL del Webhook.', 'error');
+            }
+        }
+
+        function copyConfigSnippet() {
+            const json = JSON.stringify({
+                webhookUrl: settings.webhookUrl || DEFAULT_WEBHOOK_URL,
+                firebaseUrl: settings.firebaseUrl || DEFAULT_FIREBASE_URL
+            }, null, 2);
+            copyTextToClipboard(json, 'Configuración JSON copiada');
+        }
+
+        function copyAppsScriptCode() {
+            const codeEl = document.getElementById('apps-script-snippet');
+            if (!codeEl) return;
+            copyTextToClipboard(codeEl.textContent, 'Código.gs copiado al portapapeles');
+        }
+
+        // =========================================================================
+        // 9. INICIALIZACIÓN DE LA APLICACIÓN
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', async () => {
+            loadLocalState();
+            await syncFromCloud();
+
+            generateNextWeekdays();
+            renderDays();
+            renderTimeSlots();
+            updateBookingSummary();
+
+            const bookingForm = document.getElementById('booking-form');
+            if (bookingForm) bookingForm.addEventListener('submit', handleBookingSubmit);
+
+            const searchForm = document.getElementById('search-booking-form');
+            if (searchForm) searchForm.addEventListener('submit', handleSearchBooking);
+
+            const adminLoginForm = document.getElementById('admin-login-form');
+            if (adminLoginForm) adminLoginForm.addEventListener('submit', handleAdminLogin);
+
+            const manualBlockForm = document.getElementById('manual-block-form');
+            if (manualBlockForm) manualBlockForm.addEventListener('submit', handleManualBlock);
+
+            const autoForm = document.getElementById('automation-settings-form');
+            if (autoForm) autoForm.addEventListener('submit', handleSaveAutomationSettings);
+
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
